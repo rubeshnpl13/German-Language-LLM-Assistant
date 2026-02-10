@@ -1,13 +1,17 @@
 import os
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-# PASTE YOUR KEY BELOW
-os.environ["GOOGLE_API_KEY"] = 'AIzaSyA9dAlHK-tNybO0CnyHwqiCGgJuSpgsj8M'
+# 1. SETUP API KEY
+os.environ["GOOGLE_API_KEY"] = 'GOOGLE_API_KEY'
 
-llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash")
+# 2. INITIALIZE MODEL (Using the stable 'gemini-pro')
+llm = ChatGoogleGenerativeAI(model="gemini-pro") 
+
+print("🤖 Connecting to Google AI...")
 
 try:
-    response = llm.invoke("Say 'Hello, I am ready!' in German.")
-    print("✅ SUCCESS! The AI replied:", response.content)
+    # 3. TEST
+    response = llm.invoke("Say 'Hello, I am functioning!' in German.")
+    print("✅ SUCCESS! The AI replied:\n" + response.content)
 except Exception as e:
     print("❌ ERROR:", e)
